@@ -2,6 +2,7 @@ import { useEffect } from "react"
 import { Header } from "./components/Header"
 import type { CityDataResponse } from "./types/CityData";
 import type { WeatherData } from "./types/WeatherData";
+import { SearchCity } from "./components/SearchCity";
 
 function App() {
 
@@ -17,6 +18,7 @@ function App() {
   return (
     <>
       <Header />
+      <SearchCity />
     </>
   )
 }
