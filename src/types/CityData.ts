@@ -15,3 +15,7 @@ export type CityData = {
     admin1: string;
     admin2: string;
 }
+
+export type CityDataResponse = {
+    results: CityData[];
+}
