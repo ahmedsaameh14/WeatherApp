@@ -1,14 +1,17 @@
-import React, { useState } from "react";
+import React, { useState , useRef } from "react";
 import type { CityData, CityDataResponse } from "../types/CityData";
 
-export function SearchCity() {
-  const [query, setQuery] = useState("");
+type Props = {
+  handleSelectCity: (city: CityData) => void;
+}
+
+export function SearchCity({ handleSelectCity }: Props) {
   const [results, setResults] = useState<CityData[]>([]);
   const [isFocused, setIsFocused] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const handleSearch = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const newQuery = e.target.value;
-    setQuery(newQuery);
 
     if (newQuery.length < 3) {
       setResults([]);
@@ -23,6 +26,14 @@ export function SearchCity() {
       console.error("Fetch error:", error);
     }
   };
+
+  const handleAddCityClike = (city: CityData) => {
+    handleSelectCity(city);
+    setResults([]);
+    if(inputRef.current) {
+      inputRef.current.value = "";
+    }
+  }
 
   return (
     <div className="max-w-md mx-auto p-4">
@@ -42,8 +53,8 @@ export function SearchCity() {
 
           <input
             type="text"
-            value={query}
             onChange={handleSearch}
+            ref={inputRef}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setTimeout(() => setIsFocused(false), 200)}
             placeholder="Search for a city..."
@@ -57,6 +68,7 @@ export function SearchCity() {
             {results.map((result) => (
               <div
                 key={result.id}
+                onClick={() => handleAddCityClike(result)}
                 className="w-full px-5 py-3 hover:bg-slate-50 flex items-center justify-between transition-colors cursor-pointer group"
               >
                 <div className="flex flex-col">
@@ -64,7 +76,7 @@ export function SearchCity() {
                     {result.name}
                   </span>
                   <span className="text-xs text-slate-400 font-medium">
-                    {result.admin1 ? `${result.admin1}, ` : ""}{result.country}
+                    {result.country}
                   </span>
                 </div>
                 <span className="text-[10px] font-black px-1.5 py-0.5 bg-slate-100 text-slate-500 rounded uppercase">
