@@ -35,7 +35,7 @@ export function WeatherCard({
     }, [city.latitude, city.longitude]);
 
     return (
-        <div className="relative w-full bg-white border border-slate-100 rounded-[2rem] shadow-sm hover:shadow-xl hover:border-blue-100 transition-all duration-500 group overflow-hidden">
+        <div className="relative w-full sm:max-w-sm bg-white border border-slate-100 rounded-[2rem] shadow-sm hover:shadow-xl hover:border-blue-100 transition-all duration-500 group overflow-hidden">
             
             {/* Header / Background Detail */}
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-400 to-cyan-300 opacity-0 group-hover:opacity-100 transition-opacity" />
